@@ -1,0 +1,37 @@
+[
+  {
+    "date": "2026-07-01",
+    "label": "TSLA Q2 deliveries (est.)",
+    "type": "delivery",
+    "tickers": ["TSLA"],
+    "notes": "Name-specific binary print. Auto-Defer trigger for TSLA per BOND."
+  },
+  {
+    "date": "2026-07-14",
+    "label": "US CPI (June data)",
+    "type": "macro",
+    "tickers": [],
+    "notes": "First post-Warsh CPI. Real gap risk on the print."
+  },
+  {
+    "date": "2026-07-28",
+    "label": "FOMC meeting (Day 1)",
+    "type": "macro",
+    "tickers": [],
+    "notes": "Macro vol expansion risk. FOMC-week Defer per BOND."
+  },
+  {
+    "date": "2026-07-29",
+    "label": "FOMC rate decision · META Q2 earnings · TSLA Q2 earnings",
+    "type": "earnings",
+    "tickers": ["META", "TSLA"],
+    "notes": "Triple catalyst day. Earnings inside DTE = auto-Defer if window stretches here."
+  },
+  {
+    "date": "2026-08-26",
+    "label": "SNOW Q2 earnings",
+    "type": "earnings",
+    "tickers": ["SNOW"],
+    "notes": "Far outside current opening window."
+  }
+]

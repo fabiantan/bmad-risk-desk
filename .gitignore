@@ -1,0 +1,31 @@
+# Claude Code local config — settings.local.json leaks paths, and
+# .claude/skills/ contains 60+ BMad framework skills not in this repo's scope.
+# Keep only the bmad-risk-desk symlink so the skill loader can find it.
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/bmad-risk-desk
+
+# BMad workflow output (empty here; content from other workflows belongs elsewhere)
+_bmad-output/
+
+# BMad framework files for other modules — keep only the bmad-risk-desk sanctum.
+_bmad/*
+!_bmad/memory/
+_bmad/memory/*
+!_bmad/memory/bmad-risk-desk/
+
+# OS / editor cruft
+.DS_Store
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.uv-cache/
+
+# Dashboard runtime artifacts
+dashboard/__pycache__/

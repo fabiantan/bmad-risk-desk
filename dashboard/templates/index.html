@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vega — Risk Desk</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>VEGA <span class="muted">· risk desk · {{ today }}</span></h1>
+</header>
+
+<main>
+
+{% if pending_html %}
+<section class="hero">
+  <div class="section-label">Today's brief</div>
+  <div class="brief-body">{{ pending_html|safe }}</div>
+</section>
+{% else %}
+<section class="hero empty">
+  <div class="section-label">Today's brief</div>
+  <p class="muted">No brief loaded. The next PULSE wake will populate this.</p>
+</section>
+{% endif %}
+
+<section>
+  <div class="section-label">Watchlist</div>
+  <div class="cards">
+  {% for w in watchlist %}
+    {% set ticker = w['Ticker / Sector'] %}
+    {% set v = latest.get(ticker) %}
+    <div class="card v-{{ (v.verdict if v else '')|verdict_class }}">
+      <div class="ticker">{{ ticker }}</div>
+      <div class="verdict">{{ v.verdict if v else '—' }}</div>
+      <div class="why">{{ w.get('Why on the list', '') }}</div>
+      {% if v %}
+      <div class="reason muted">{{ v.reason }}</div>
+      <div class="meta">{{ v.date }} · {{ v.time }} · {{ v.mode }}</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Calendar · next 75 days</div>
+  <ul class="calendar">
+  {% for e in calendar %}
+    <li class="event {{ 'in-window' if e.inside_window else 'on-horizon' }} type-{{ e.type }}">
+      <div class="event-row">
+        <span class="date">{{ e.date }}</span>
+        <span class="days-out">+{{ e.days_out }}d</span>
+        <span class="label">{{ e.label }}</span>
+        {% if e.tickers %}<span class="tickers">{{ e.tickers|join(' · ') }}</span>{% endif %}
+      </div>
+      {% if e.notes %}<div class="notes muted">{{ e.notes }}</div>{% endif %}
+    </li>
+  {% else %}
+    <li class="muted">No calendar events in the next 75 days.</li>
+  {% endfor %}
+  </ul>
+  <p class="hint muted">Solid left-bar = inside the 28-35 DTE holding window from today. Faded = beyond it but on the horizon.</p>
+</section>
+
+<section>
+  <div class="section-label">Verdict history</div>
+  {% if history %}
+  <table class="history">
+    <thead>
+      <tr>
+        <th>Date</th><th>Time</th><th>Mode</th>
+        {% for t in tickers %}<th>{{ t }}</th>{% endfor %}
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for r in history %}
+      <tr>
+        <td class="mono">{{ r._date }}</td>
+        <td class="mono">{{ r['Time (MYT)'] }}</td>
+        <td>{{ r.Mode }}</td>
+        {% for t in tickers %}
+        <td class="mono v-{{ r.get(t, '')|verdict_class }}">{{ r.get(t, '') or '—' }}</td>
+        {% endfor %}
+        <td class="muted reason-cell">{{ r['One reason'] }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No history yet. Run a brief.</p>
+  {% endif %}
+</section>
+
+<section>
+  <details class="bond">
+    <summary>The BOND <span class="muted">— who Vega thinks you are</span></summary>
+    <div class="bond-body">{{ bond_html|safe }}</div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <span class="muted">Read-only on <code>_bmad/memory/bmad-risk-desk/</code>. Refresh to reload.</span>
+</footer>
+
+</body>
+</html>

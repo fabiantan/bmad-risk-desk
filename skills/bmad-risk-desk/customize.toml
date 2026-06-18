@@ -1,0 +1,17 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Agent customization surface for bmad-risk-desk.
+# Team overrides:     {project-root}/_bmad/custom/bmad-risk-desk.toml
+# Personal overrides: {project-root}/_bmad/custom/bmad-risk-desk.user.toml
+
+[agent]
+
+# --- Metadata (install-time roster contract) ---
+# Consumed by module.yaml:agents[] and `[agents.<code>]` in central config.
+
+code = "risk-desk"
+name = ""
+title = "Risk Desk"
+icon = "📉"
+description = "Autonomous daily risk briefer for single-name options premium-selling. Calls Open / Hold-and-watch / Defer on 28-35 DTE strangles and jade lizards."
+agent_type = "autonomous"
